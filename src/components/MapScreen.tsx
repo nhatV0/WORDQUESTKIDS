@@ -12,6 +12,7 @@ import {
 import { SaveData, StageConfig } from "../types/game";
 import { STAGES } from "../data/stages";
 import { HeroKnight } from "./HeroKnight";
+import { ASSETS } from "../utils/assetPath";
 
 interface MapScreenProps {
   saveData: SaveData;
@@ -39,8 +40,15 @@ export const MapScreen: React.FC<MapScreenProps> = ({
     STAGES.find((s) => s.id === selectedStageId) || STAGES[0];
 
   return (
-    <div className="min-h-[100dvh] flex flex-col justify-between bg-gradient-to-b from-[var(--bg-forest-top)] via-[var(--bg-forest-mid)] to-[var(--bg-meadow)] px-4 py-4">
-      <header className="max-w-5xl w-full mx-auto flex flex-wrap items-center justify-between gap-3">
+    <div
+      style={{ backgroundImage: `url(${ASSETS.forestBg})` }}
+      className="relative min-h-[100dvh] flex flex-col justify-between bg-[#A7D8B8] bg-cover bg-center px-4 py-4"
+    >
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[#FFF8E7]/20 pointer-events-none"
+      />
+      <header className="relative z-10 max-w-5xl w-full mx-auto flex flex-wrap items-center justify-between gap-3">
         <div className="min-h-[52px] px-4 rounded-2xl bg-[var(--surface-wood)] border-3 border-[var(--ink-brown)] text-[#FFF8E7] font-display font-bold text-base sm:text-lg flex items-center gap-2 shadow-[0_4px_0_var(--ink-brown)]">
           <Star
             className="w-6 h-6 fill-[#F7C331] text-[#4A3525]"
@@ -72,7 +80,7 @@ export const MapScreen: React.FC<MapScreenProps> = ({
         </button>
       </header>
 
-      <main className="max-w-5xl w-full mx-auto my-5 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] gap-5 items-center">
+      <main className="relative z-10 max-w-5xl w-full mx-auto my-5 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] gap-5 items-center">
         <section
           aria-label="Thông tin ải đang chọn"
           className="bg-[var(--surface-cream)] border-4 border-[var(--ink-brown)] rounded-3xl p-4 flex flex-col items-center text-center shadow-[0_6px_0_var(--surface-wood-dark)]"
@@ -172,7 +180,7 @@ export const MapScreen: React.FC<MapScreenProps> = ({
         </section>
       </main>
 
-      <footer className="max-w-5xl w-full mx-auto flex flex-wrap items-center justify-between gap-3">
+      <footer className="relative z-10 max-w-5xl w-full mx-auto flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"
           onClick={onOpenGlossary}

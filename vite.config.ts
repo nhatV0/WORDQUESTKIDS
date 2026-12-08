@@ -25,7 +25,7 @@ export default defineConfig({
       registerType: "autoUpdate",
       includeAssets: ["icon.svg", "robots.txt"],
       workbox: {
-        globPatterns: ["**/*.{js,css,html,svg,json,woff2}"],
+        globPatterns: ["**/*.{js,css,html,svg,png,jpg,webp,json,woff2}"],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,

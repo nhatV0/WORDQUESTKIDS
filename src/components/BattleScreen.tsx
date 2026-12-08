@@ -28,6 +28,7 @@ import {
 import { soundFX } from "../engine/sound";
 import { HeroKnight, HeroPose } from "./HeroKnight";
 import { MonsterActor, MonsterPose } from "./MonsterActor";
+import { ASSETS } from "../utils/assetPath";
 
 interface BattleScreenProps {
   stage: StageConfig;
@@ -315,8 +316,13 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
     <div className="min-h-[100dvh] flex flex-col justify-between bg-[var(--surface-cream)]">
       <section
         aria-label="Khu vực chiến đấu"
-        className="relative flex-1 min-h-[275px] bg-gradient-to-b from-[var(--bg-forest-top)] via-[var(--bg-forest-mid)] to-[var(--bg-meadow)] border-b-4 border-[var(--ink-brown)] px-3 sm:px-4 pt-3 pb-4 flex flex-col justify-between overflow-hidden"
+        style={{ backgroundImage: `url(${ASSETS.forestBg})` }}
+        className="relative flex-1 min-h-[275px] bg-[#A7D8B8] bg-cover bg-center border-b-4 border-[var(--ink-brown)] px-3 sm:px-4 pt-3 pb-4 flex flex-col justify-between overflow-hidden"
       >
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-[#CBEBD6]/20 via-transparent to-[#4A3525]/15 pointer-events-none"
+        />
         <div className="flex flex-wrap items-center justify-between gap-2 z-10">
           <button
             type="button"
@@ -348,7 +354,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
           </button>
         </div>
 
-        <div className="max-w-4xl w-full mx-auto grid grid-cols-2 gap-3 sm:gap-4 items-end mt-2">
+        <div className="relative z-10 max-w-4xl w-full mx-auto grid grid-cols-2 gap-3 sm:gap-4 items-end mt-2">
           <div className="relative flex flex-col items-center">
             <div className="w-full max-w-[210px] bg-[var(--surface-cream)] border-3 border-[var(--ink-brown)] rounded-2xl p-2 mb-1 shadow-[0_3px_0_var(--ink-brown)]">
               <div className="flex items-center justify-between text-xs sm:text-sm font-extrabold mb-1">

@@ -4,6 +4,7 @@ import { SaveData, StageConfig, UsedWordRecord } from "./types/game";
 import { STAGES } from "./data/stages";
 import { loadSaveData, persistSaveData } from "./engine/storage";
 import { soundFX } from "./engine/sound";
+import { preloadGameAssets } from "./utils/assetPath";
 import { MapScreen } from "./components/MapScreen";
 import { BattleScreen } from "./components/BattleScreen";
 import { VictoryModal } from "./components/VictoryModal";
@@ -34,6 +35,10 @@ export function App() {
   const [victoryResult, setVictoryResult] = useState<VictoryResult | null>(null);
   const [defeatResult, setDefeatResult] = useState<DefeatResult | null>(null);
   const [glossaryOpen, setGlossaryOpen] = useState(false);
+
+  useEffect(() => {
+    preloadGameAssets();
+  }, []);
 
   useEffect(() => {
     soundFX.enabled = saveData.soundEnabled;
