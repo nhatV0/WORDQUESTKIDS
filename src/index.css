@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+:root {
+  --bg-forest-top: #cbead6;
+  --bg-forest-mid: #a7d8b8;
+  --bg-meadow: #9bd468;
+  --surface-cream: #fff8e7;
+  --surface-tile: #fffdf5;
+  --surface-wood: #8c5228;
+  --surface-wood-dark: #6b3c1b;
+  --border-gold: #d99b38;
+  --border-gold-shadow: #b87c20;
+  --ink-brown: #4a3525;
+  --ink-muted: #6e4c30;
+  --ink-success: #2b6e18;
+  --ink-danger: #b52616;
+  --btn-attack: #d64220;
+  --btn-attack-shadow: #99280e;
+  --btn-success: #2d7a1e;
+  --btn-success-shadow: #1d5213;
+  --btn-hint: #f7c331;
+  --btn-hint-shadow: #c49112;
+  --btn-shuffle: #f2992e;
+  --btn-shuffle-shadow: #bd6c11;
+  --hp-hero: #5cb83c;
+  --hp-enemy: #d63b28;
+  --font-display: "Fredoka", system-ui, sans-serif;
+  --font-body: "Nunito", system-ui, sans-serif;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  overflow-x: clip;
+  background-color: var(--surface-cream);
+  color: var(--ink-brown);
+  font-family: var(--font-body);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
