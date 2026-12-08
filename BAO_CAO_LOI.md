@@ -20,6 +20,7 @@ Ngày kiểm chứng: 08/12/2026.
 | L04 | Rủi ro nhân vật giữ góc xoay/độ co giãn từ tư thế trước | Các biến thể hoạt ảnh trong mã v2 không đặt lại đầy đủ transform khi về trạng thái nghỉ. Đây là rủi ro xác định từ mã, không gán thành lỗi người dùng đã quan sát. | Đặt rõ rotate/scale và các giá trị cần khôi phục cho từng tư thế; giữ nguyên ảnh v2. Đã chơi qua các chuỗi đánh, phản đòn, thắng và sang ải kế tiếp. |
 | L05 | Hiệu ứng vẫn chuyển động khi người chơi yêu cầu giảm chuyển động | Mã v2 vẫn cho bóng đổ lặp và hiệu ứng kiếm chạy dù bật reduced motion; một số transition vẫn đặt lặp vô hạn. | Tắt vòng lặp nghỉ/bóng và hiệu ứng kiếm khi reduced motion. Trình duyệt giả lập tùy chọn này: transform hiệp sĩ là `none` và ổn định qua các khung hình. |
 | L06 | README ghi 360 từ nhưng dữ liệu có 374 từ | Số mô tả không khớp danh sách từ trong dự án. | Cập nhật README thành 374 từ, không thay từ điển. |
+| L07 | Trình duyệt đã mở bản cũ vẫn hiện SVG ngay sau khi triển khai | Khi kiểm tra trang công khai, Service Worker cũ phục vụ HTML/JavaScript trong cache dù HTML trên máy chủ đã là bản mới. Không có lỗi JavaScript hay mất tệp ảnh. | Sau khi Service Worker cập nhật, tải lại trang thì hiển thị đúng ảnh v2. Không xóa localStorage; nếu còn thấy hình cũ, tải lại trang sau khi có mạng. |
 
 ## 3. Những thành phần được giữ lại
 
@@ -45,6 +46,8 @@ Ngày kiểm chứng: 08/12/2026.
 
 Một lần mở preview đầu tiên bị trắng vì server preview chưa dùng cùng base path với bản build; yêu cầu JavaScript nhận về HTML. Một lần khởi động khác bị Git Bash trên Windows đổi đường dẫn môi trường thành đường dẫn cài Git. Đã khởi động lại preview bằng Node với `VITE_BASE_PATH` đúng, không sửa mã game để che lỗi môi trường. Các kết quả trong bảng là sau khi sửa cấu hình preview.
 
+Triển khai bản tích hợp trên GitHub đã thành công: workflow [48011486538](https://github.com/nhatV0/WORDQUESTKIDS/actions/runs/48011486538), commit `653199a`; job build 20 giây, deploy 11 giây. Đã mở trang công khai và xác nhận hiệp sĩ PNG cùng nền rừng mới hiển thị, không có lỗi trình duyệt sau khi tải lại bản PWA cập nhật.
+
 ## 5. Kiểm tra an toàn và giới hạn
 
 - Chỉ lấy các đường dẫn tài nguyên được chỉ định trong ZIP; kiểm tra đường dẫn thoát thư mục và symlink khi nhập ảnh.
@@ -52,6 +55,7 @@ Một lần mở preview đầu tiên bị trắng vì server preview chưa dùn
 - Server kiểm thử chỉ lắng nghe `127.0.0.1`.
 - Công cụ SecureCoder không hoạt động trong môi trường này; không tuyên bố đã quét bảo mật toàn diện.
 - `npm install` có cảnh báo thư viện gián tiếp `glob@11.1.0` lỗi thời. Chưa nâng cấp chuỗi dependency ngoài phạm vi tích hợp đồ họa; build hiện tại vẫn thành công.
+- Workflow còn cảnh báo một số action dùng runtime Node.js 20 đã lỗi thời và được GitHub chạy bằng Node.js 24. Cảnh báo không làm build/deploy thất bại; chưa đổi các action ngoài phạm vi tích hợp hình ảnh.
 - Chưa chơi hết ải 7–12, chưa kiểm tra đầy đủ màn thua và mọi trình duyệt/thiết bị. Không coi các trường hợp đó là đã kiểm chứng.
 
 ## 6. Nơi sử dụng
