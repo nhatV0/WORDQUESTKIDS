@@ -53,6 +53,11 @@ class SoundEffects {
     this.playTone(300, 0.07, "sine", 0.08);
   }
 
+  playNearMiss() {
+    this.playTone(392, 0.1, "triangle", 0.09);
+    this.playTone(440, 0.14, "sine", 0.08, 0.08);
+  }
+
   playInvalid() {
     this.playTone(180, 0.14, "sawtooth", 0.08);
     this.playTone(150, 0.16, "sawtooth", 0.08, 0.09);
@@ -64,6 +69,18 @@ class SoundEffects {
     if (isCritical) {
       this.playTone(880, 0.22, "sine", 0.15, 0.12);
     }
+  }
+
+  playUltimate() {
+    const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+    notes.forEach((n, idx) =>
+      this.playTone(n, 0.18, "triangle", 0.14, idx * 0.06)
+    );
+  }
+
+  playHeal() {
+    this.playTone(523.25, 0.12, "sine", 0.1);
+    this.playTone(659.25, 0.16, "sine", 0.11, 0.08);
   }
 
   playHurt() {

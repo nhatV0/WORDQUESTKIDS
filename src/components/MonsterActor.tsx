@@ -1,93 +1,173 @@
 import React from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { MonsterType } from "../types/game";
+import { MonsterPose, MonsterType } from "../types/game";
 import { ASSETS } from "../utils/assetPath";
-
-export type MonsterPose = "idle" | "attack" | "hurt" | "defeat";
 
 interface MonsterActorProps {
   type: MonsterType;
+  name: string;
   pose: MonsterPose;
+  hpPercent: number;
 }
 
-const MONSTER_META: Record<
-  MonsterType,
-  { src: string; label: string; w: number; h: number }
-> = {
-  slime: { src: ASSETS.monsters.slime, label: "Quái vật Slime", w: 439, h: 460 },
-  mushroom: { src: ASSETS.monsters.mushroom, label: "Quái vật Nấm", w: 404, h: 480 },
-  bat: { src: ASSETS.monsters.bat, label: "Quái vật Dơi", w: 542, h: 480 },
-  dragon: { src: ASSETS.monsters.dragon, label: "Boss Rồng Nhí", w: 483, h: 600 },
+const LEGACY_SPRITE: Record<Exclude<MonsterType, "slime">, string> = {
+  mushroom: ASSETS.monster.mushroom,
+  bat: ASSETS.monster.bat,
+  dragon: ASSETS.monster.dragon,
 };
 
-export const MonsterActor: React.FC<MonsterActorProps> = ({ type, pose }) => {
-  const reduced = useReducedMotion();
-  const isFlying = type === "bat" || type === "dragon";
-  const meta = MONSTER_META[type];
-  const motionVariants = {
-    idle: {
-      x: 0,
-      y: reduced ? 0 : isFlying ? [0, -10, 0] : [0, -6, 0],
-      rotate: 0,
-      scaleX: 1,
-      scaleY: reduced ? 1 : isFlying ? 1 : [1, 1.04, 0.97, 1],
-      opacity: 1,
-      transition: {
-        repeat: reduced ? 0 : Infinity,
-        duration: isFlying ? 1.45 : 1.65,
+function getSlimeSprite(pose: MonsterPose, hpPercent: number): string {
+  if (pose === "hurt") return ASSETS.monster.slimeHurt;
+  if (pose === "telegraph") return ASSETS.monster.slimeTelegraph;
+  if (pose === "low_hp" || pose === "defeat" || hpPercent < 30) {
+    return ASSETS.monster.slimeLowHp;
+  }
+  return ASSETS.monster.slimeIdle;
+}
+
+export const MonsterActor: React.FC<MonsterActorProps> = ({
+  type,
+  name,
+  pose,
+  hpPercent,
+}) => {
+  const shouldReduceMotion = useReducedMotion();
+  const effectivePose: MonsterPose =
+    pose === "idle" && hpPercent > 0 && hpPercent < 30 ? "low_hp" : pose;
+
+  const spriteSrc =
+    type === "slime"
+      ? getSlimeSprite(effectivePose, hpPercent)
+      : LEGACY_SPRITE[type];
+
+  const isLowHp = hpPercent > 0 && hpPercent < 30;
+  const isDefeat = effectivePose === "defeat";
+
+  const bodyAnimate = shouldReduceMotion
+    ? {
+        x: 0,
+        y: isDefeat ? 10 : 0,
+        rotate: 0,
+        scaleX: 1,
+        scaleY: isDefeat ? 0.85 : 1,
+        opacity: isDefeat ? 0.55 : 1,
+      }
+    : isDefeat
+    ? {
+        x: 0,
+        y: 16,
+        rotate: -8,
+        scaleX: 1.08,
+        scaleY: 0.78,
+        opacity: 0.5,
+      }
+    : effectivePose === "hurt"
+    ? {
+        x: [0, 20, -10, 12, 0],
+        y: [0, -10, 4, 0],
+        rotate: [0, 10, -5, 0],
+        scaleX: [1, 0.88, 1.08, 1],
+        scaleY: [1, 1.1, 0.92, 1],
+        opacity: 1,
+      }
+    : effectivePose === "telegraph"
+    ? {
+        x: [0, 10, -24, 0],
+        y: [0, 4, -12, 0],
+        rotate: [0, 5, -8, 0],
+        scaleX: [1, 1.06, 0.95, 1],
+        scaleY: [1, 0.94, 1.06, 1],
+        opacity: 1,
+      }
+    : effectivePose === "low_hp"
+    ? {
+        x: [0, -2, 2, 0],
+        y: [0, 3, 0],
+        rotate: [0, -1.5, 1.5, 0],
+        scaleX: [1, 1.04, 1],
+        scaleY: [1, 0.95, 1],
+        opacity: 1,
+      }
+    : {
+        x: 0,
+        y: type === "bat" ? [0, -10, 0] : [0, -6, 0],
+        rotate: 0,
+        scaleX: [1, 1.03, 1],
+        scaleY: [1, 0.97, 1],
+        opacity: 1,
+      };
+
+  const bodyTransition = shouldReduceMotion
+    ? { duration: 0.01 }
+    : isDefeat
+    ? { duration: 0.45, ease: "easeOut" as const }
+    : effectivePose === "hurt"
+    ? { duration: 0.36, ease: "easeOut" as const }
+    : effectivePose === "telegraph"
+    ? { duration: 0.42, ease: "easeInOut" as const }
+    : {
+        duration: isLowHp ? 1.2 : 2.1,
+        repeat: Infinity,
         ease: "easeInOut" as const,
-      },
-    },
-    attack: {
-      x: [0, 8, -56, 0],
-      y: [0, -12, 0],
-      rotate: [0, 6, -10, 0],
-      scaleX: 1,
-      scaleY: 1,
-      opacity: 1,
-      transition: { duration: 0.42, ease: "easeOut" as const },
-    },
-    hurt: {
-      x: [0, 18, -12, 6, 0],
-      y: 0,
-      rotate: 0,
-      scaleX: [1, 0.86, 1.08, 1],
-      scaleY: [1, 1.12, 0.94, 1],
-      opacity: 1,
-      transition: { duration: 0.38 },
-    },
-    defeat: {
-      x: 0,
-      rotate: 0,
-      scaleY: 0.16,
-      scaleX: 1.32,
-      opacity: 0,
-      y: 42,
-      transition: { duration: 0.55, ease: "easeIn" as const },
-    },
-  };
+      };
 
   return (
-    <div
-      className={`relative ${
-        type === "dragon"
-          ? "w-36 h-40 sm:w-48 sm:h-52"
-          : "w-32 h-36 sm:w-44 sm:h-48"
-      } flex items-end justify-center select-none`}
-    >
+    <div className="relative w-36 h-44 sm:w-44 sm:h-52 flex items-end justify-center select-none pointer-events-none">
+      {/* Grounded Shadow */}
       <motion.img
-        src={meta.src}
-        alt={meta.label}
-        width={meta.w}
-        height={meta.h}
+        src={ASSETS.monster.slimeShadow}
+        alt=""
         draggable={false}
-        variants={motionVariants}
-        animate={pose}
-        style={{ transformOrigin: "50% 92%" }}
-        className={`relative z-10 h-full w-auto object-contain drop-shadow-[0_6px_6px_rgba(74,53,37,0.25)] transition-[filter] duration-150 ${
-          pose === "hurt" ? "brightness-125 contrast-110" : ""
-        }`}
+        className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-[82%] h-auto object-contain z-0"
+        animate={
+          shouldReduceMotion
+            ? { scale: 1, opacity: 0.72 }
+            : effectivePose === "idle"
+            ? { scale: [1, 0.94, 1], opacity: [0.75, 0.62, 0.75] }
+            : { scale: 1, opacity: 0.75 }
+        }
+        transition={
+          shouldReduceMotion
+            ? { duration: 0.01 }
+            : { duration: 2.1, repeat: Infinity, ease: "easeInOut" }
+        }
       />
+
+      {/* Monster Body Sprite */}
+      <motion.img
+        src={spriteSrc}
+        alt={name}
+        draggable={false}
+        style={{
+          transformOrigin: "50% 92%",
+          filter:
+            effectivePose === "hurt"
+              ? "brightness(1.25) saturate(1.15)"
+              : isLowHp
+              ? "drop-shadow(0 0 8px rgba(214,59,40,0.4))"
+              : undefined,
+        }}
+        className="relative z-10 w-36 h-36 sm:w-44 sm:h-44 object-contain drop-shadow-[0_6px_8px_rgba(74,53,37,0.22)]"
+        animate={bodyAnimate}
+        transition={bodyTransition}
+      />
+
+      {/* Falling / Bouncing Crown Prop on Slime Defeat */}
+      {type === "slime" && isDefeat && (
+        <motion.img
+          src={ASSETS.monster.slimeCrown}
+          alt=""
+          draggable={false}
+          className="absolute bottom-2 right-2 w-12 h-12 sm:w-14 sm:h-14 object-contain z-20"
+          initial={shouldReduceMotion ? { opacity: 1 } : { y: -90, rotate: -20, opacity: 0 }}
+          animate={
+            shouldReduceMotion
+              ? { y: 0, rotate: 24, opacity: 1 }
+              : { y: [0, -14, 0], rotate: 26, opacity: 1 }
+          }
+          transition={{ duration: shouldReduceMotion ? 0.01 : 0.55, ease: "easeOut" }}
+        />
+      )}
     </div>
   );
 };

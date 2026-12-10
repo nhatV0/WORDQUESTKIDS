@@ -26,6 +26,14 @@
   --hp-enemy: #d63b28;
   --font-display: "Fredoka", system-ui, sans-serif;
   --font-body: "Nunito", system-ui, sans-serif;
+
+  /* v2.0 Design Tokens (Append-only) */
+  --ulti-gold: #ffd447;
+  --ulti-gold-shadow: #b87c00;
+  --shield-cyan: #38bdf8;
+  --shield-cyan-dark: #0369a1;
+  --combo-purple: #8b5cf6;
+  --ink-near-miss: #9a5b00;
 }
 
 html,
@@ -43,4 +51,14 @@ body {
 
 .font-display {
   font-family: var(--font-display);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

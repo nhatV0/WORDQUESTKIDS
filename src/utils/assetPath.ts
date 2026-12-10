@@ -1,37 +1,91 @@
-export function assetUrl(relativePath: string): string {
-  const base = import.meta.env.BASE_URL || "/";
-  const cleanBase = base.endsWith("/") ? base : `${base}/`;
-  const cleanPath = relativePath.replace(/^\/+/, "");
-  return `${cleanBase}${cleanPath}`;
+const BASE_URL = import.meta.env.BASE_URL;
+
+export function assetPath(relativePath: string): string {
+  const clean = relativePath.replace(/^\/+/, "");
+  return `${BASE_URL}${clean}`;
 }
 
 export const ASSETS = {
-  forestBg: assetUrl("assets/forest-bg.jpg"),
-  heroKnight: assetUrl("assets/hero-knight.png"),
-  monsters: {
-    slime: assetUrl("assets/monster-slime.png"),
-    mushroom: assetUrl("assets/monster-mushroom.png"),
-    bat: assetUrl("assets/monster-bat.png"),
-    dragon: assetUrl("assets/boss-dragon.png"),
+  arenaMeadow: assetPath("assets/bg/arena-meadow.jpg"),
+  forestBg: assetPath("assets/bg/arena-meadow.jpg"),
+  hero: {
+    shadow: assetPath("assets/hero/shadow.png"),
+    cape: assetPath("assets/hero/cape.png"),
+    backArm: assetPath("assets/hero/back-arm.png"),
+    legs: assetPath("assets/hero/legs.png"),
+    torso: assetPath("assets/hero/torso.png"),
+    frontArmWand: assetPath("assets/hero/front-arm-wand.png"),
+    headIdle: assetPath("assets/hero/head-idle.png"),
+    headFocus: assetPath("assets/hero/head-focus.png"),
+    headAttack: assetPath("assets/hero/head-attack.png"),
+    headHurt: assetPath("assets/hero/head-hurt.png"),
+    headCelebrate: assetPath("assets/hero/head-celebrate.png"),
+  },
+  monster: {
+    slimeIdle: assetPath("assets/monster/slime-idle.png"),
+    slimeTelegraph: assetPath("assets/monster/slime-telegraph.png"),
+    slimeHurt: assetPath("assets/monster/slime-hurt.png"),
+    slimeLowHp: assetPath("assets/monster/slime-lowhp.png"),
+    slimeCrown: assetPath("assets/monster/slime-crown.png"),
+    slimeShadow: assetPath("assets/monster/slime-shadow.png"),
+    mushroom: assetPath("assets/monster-mushroom.png"),
+    bat: assetPath("assets/monster-bat.png"),
+    dragon: assetPath("assets/boss-dragon.png"),
+  },
+  vfx: {
+    spellTopic: assetPath("assets/vfx/spell-topic.png"),
+    spellBonus: assetPath("assets/vfx/spell-bonus.png"),
+    hitBurst: assetPath("assets/vfx/hit-burst.png"),
+    shieldBubble: assetPath("assets/vfx/shield-bubble.png"),
+    heart: assetPath("assets/vfx/heart.png"),
+    star: assetPath("assets/vfx/star.png"),
   },
 } as const;
 
-let preloadStarted = false;
+const PRELOAD_LIST: string[] = [
+  ASSETS.arenaMeadow,
+  ASSETS.hero.shadow,
+  ASSETS.hero.cape,
+  ASSETS.hero.backArm,
+  ASSETS.hero.legs,
+  ASSETS.hero.torso,
+  ASSETS.hero.frontArmWand,
+  ASSETS.hero.headIdle,
+  ASSETS.hero.headFocus,
+  ASSETS.hero.headAttack,
+  ASSETS.hero.headHurt,
+  ASSETS.hero.headCelebrate,
+  ASSETS.monster.slimeIdle,
+  ASSETS.monster.slimeTelegraph,
+  ASSETS.monster.slimeHurt,
+  ASSETS.monster.slimeLowHp,
+  ASSETS.monster.slimeCrown,
+  ASSETS.monster.slimeShadow,
+  ASSETS.vfx.spellTopic,
+  ASSETS.vfx.spellBonus,
+  ASSETS.vfx.hitBurst,
+  ASSETS.vfx.shieldBubble,
+  ASSETS.vfx.heart,
+  ASSETS.vfx.star,
+];
 
-export function preloadGameAssets(): void {
-  if (preloadStarted || typeof window === "undefined") return;
-  preloadStarted = true;
-  const urls = [
-    ASSETS.forestBg,
-    ASSETS.heroKnight,
-    ASSETS.monsters.slime,
-    ASSETS.monsters.mushroom,
-    ASSETS.monsters.bat,
-    ASSETS.monsters.dragon,
-  ];
-  urls.forEach((src) => {
-    const img = new Image();
-    img.decoding = "async";
-    img.src = src;
-  });
+let preloadPromise: Promise<void> | null = null;
+
+export function preloadGameAssets(): Promise<void> {
+  if (preloadPromise) return preloadPromise;
+  if (typeof window === "undefined") return Promise.resolve();
+
+  preloadPromise = Promise.all(
+    PRELOAD_LIST.map(
+      (src) =>
+        new Promise<void>((resolve) => {
+          const img = new Image();
+          img.onload = () => resolve();
+          img.onerror = () => resolve();
+          img.src = src;
+        })
+    )
+  ).then(() => undefined);
+
+  return preloadPromise;
 }

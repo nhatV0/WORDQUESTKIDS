@@ -1,27 +1,42 @@
-# WordQuest Kids — Hiệp Sĩ Gõ Chữ (đồ họa v2)
+# WordQuest Kids v2.0 — Hiệp Sĩ Gõ Chữ
 
-Web Game giáo dục giúp học sinh tiểu học (6–11 tuổi) luyện gõ phím và ôn từ vựng tiếng Anh (374 từ cơ bản 3–6 ký tự kèm nghĩa Việt) thông qua hành trình chiến đấu vượt 12 ải & 2 Boss.
+Trò chơi chiến đấu ghép từ tiếng Anh theo lượt dành cho học sinh tiểu học (6–11 tuổi), hoạt động hoàn toàn offline trên trình duyệt (PWA) và triển khai miễn phí qua GitHub Pages.
 
-## Tính năng nổi bật
-- **Khay 9 ký tự ngẫu nhiên thông minh:** Cơ chế sinh ngược đảm bảo 100% lượt chơi luôn có từ hợp lệ, làm mới liên tục và cấm lặp từ liền kề để chống spam.
-- **Sát thương lũy tiến & Khiên bảo vệ:** Từ dài 5–6 chữ gây Chí mạng và bật Khiên giảm 50% sát thương phản công của quái vật.
-- **Thân thiện trẻ nhỏ:** Hỗ trợ cả bàn phím vật lý (PC/Laptop) lẫn bấm chạm (Tablet), nút Gợi ý, Đổi khay chữ và Sổ tay ôn tập từ vựng sau mỗi ải.
-- **Miễn phí 100% & Chơi Offline:** Chạy hoàn toàn trên trình duyệt (PWA Service Worker), tự lưu tiến độ bằng `localStorage`, không cần đăng nhập hay server.
+## Số liệu thực tế trong mã nguồn
+- **12 ải phiêu lưu** (`src/data/stages.ts`), gồm các ải thường và ải Trùm Boss.
+- **374 từ vựng mục tiêu tiểu học** kèm nghĩa tiếng Việt (`src/data/dictionary.ts`).
+- **62.872 từ tiếng Anh phổ thông ngoại tuyến** (`src/data/commonWords.json`) — chấp nhận mọi từ tiếng Anh hợp lệ (3–9 chữ cái), không báo sai oan từ đúng.
+- **27 file tài nguyên đồ họa (`public/assets/`, tổng 3.53 MB):**
+  - `bg/arena-meadow.jpg`: Nền đấu trường 16:9.
+  - `hero/`: Bộ Modular 2D PNG Rig 7 lớp (`shadow`, `cape`, `back-arm`, `legs`, `torso`, `front-arm-wand`, và 5 biểu cảm đầu `head-idle`, `head-focus`, `head-attack`, `head-hurt`, `head-celebrate`).
+  - `monster/`: 5 trạng thái Slime (`slime-idle`, `slime-telegraph`, `slime-hurt`, `slime-lowhp`, `slime-crown`, `slime-shadow`) cùng `monster-mushroom.png`, `monster-bat.png`, `boss-dragon.png`.
+  - `vfx/`: 6 hiệu ứng chiến đấu (`spell-topic`, `spell-bonus`, `hit-burst`, `shield-bubble`, `heart`, `star`).
 
-## Đồ họa đã tích hợp
-- Hiệp sĩ, Slime, Nấm, Dơi, Boss Rồng và nền rừng lấy từ `wordquest-kids-v2.zip`, lưu tại `public/assets/`.
-- Giữ mã trò chơi hiện tại; đường dẫn ảnh hỗ trợ cả localhost và thư mục con GitHub Pages.
-- Service Worker lưu cả ảnh PNG/JPG/WebP để nhân vật và bối cảnh dùng được khi chơi offline sau khi tải bộ nhớ đệm.
-- Báo cáo lỗi, nguyên nhân, cách sửa và kết quả kiểm chứng: [BAO_CAO_LOI.md](BAO_CAO_LOI.md).
+## Chạy thử trên máy cá nhân (Local Dev & Preview)
 
-## Chạy thử trên máy cá nhân (Local Server)
 ```bash
 npm install
 npm run dev
 ```
-Mở trình duyệt tại `http://localhost:5173`.
 
-## Đưa lên GitHub Pages
-1. Tạo repo mới (Public) trên GitHub và đẩy toàn bộ thư mục này lên nhánh `main`.
-2. Vào **Settings -> Pages -> Build and deployment -> Source** chọn **GitHub Actions**.
-3. Chờ tab **Actions** chạy xong (~1 phút) và mở link chơi game.
+Khi chạy thử bản build tĩnh đúng đường dẫn GitHub Pages (`/TEN-REPO/`):
+
+```bash
+# Linux / macOS
+VITE_BASE_PATH=/TEN-REPO/ npm run build
+VITE_BASE_PATH=/TEN-REPO/ npm run preview
+
+# Windows PowerShell
+$env:VITE_BASE_PATH="/TEN-REPO/"; npm run build
+$env:VITE_BASE_PATH="/TEN-REPO/"; npm run preview
+
+# Windows Git Bash (thêm MSYS_NO_PATHCONV=1 để tránh chuyển thành đường dẫn ổ C:)
+MSYS_NO_PATHCONV=1 VITE_BASE_PATH=/TEN-REPO/ npm run build
+MSYS_NO_PATHCONV=1 VITE_BASE_PATH=/TEN-REPO/ npm run preview
+```
+
+## Triển khai miễn phí lên GitHub Pages
+
+1. Tạo repository mới trên GitHub và đẩy toàn bộ mã nguồn (bao gồm `.github/workflows/deploy.yml` và thư mục `public/assets/`) lên nhánh `main`.
+2. Vào **Settings -> Pages -> Build and deployment -> Source**, chọn **`GitHub Actions`** **TRƯỚC** khi workflow chạy (nếu workflow chạy trước khi đổi nguồn sẽ gặp lỗi `HTTP 404`; khi đó chỉ cần đổi sang `GitHub Actions` rồi vào tab **Actions** bấm **Re-run all jobs**).
+3. Workflow `.github/workflows/deploy.yml` tự động truyền `VITE_BASE_PATH=/${{ github.event.repository.name }}/`, build với Node.js 22 và xuất bản trang web.

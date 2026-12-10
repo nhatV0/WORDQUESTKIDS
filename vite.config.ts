@@ -26,6 +26,7 @@ export default defineConfig({
       includeAssets: ["icon.svg", "robots.txt"],
       workbox: {
         globPatterns: ["**/*.{js,css,html,svg,png,jpg,webp,json,woff2}"],
+        maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
