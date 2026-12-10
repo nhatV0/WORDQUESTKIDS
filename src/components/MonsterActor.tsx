@@ -42,6 +42,7 @@ export const MonsterActor: React.FC<MonsterActorProps> = ({
 
   const isLowHp = hpPercent > 0 && hpPercent < 30;
   const isDefeat = effectivePose === "defeat";
+  const isLoopPose = effectivePose === "idle" || effectivePose === "low_hp";
 
   const bodyAnimate = shouldReduceMotion
     ? {
@@ -63,7 +64,7 @@ export const MonsterActor: React.FC<MonsterActorProps> = ({
       }
     : effectivePose === "hurt"
     ? {
-        x: [0, 20, -10, 12, 0],
+        x: [0, 22, -10, 12, 0],
         y: [0, -10, 4, 0],
         rotate: [0, 10, -5, 0],
         scaleX: [1, 0.88, 1.08, 1],
@@ -100,16 +101,18 @@ export const MonsterActor: React.FC<MonsterActorProps> = ({
   const bodyTransition = shouldReduceMotion
     ? { duration: 0.01 }
     : isDefeat
-    ? { duration: 0.45, ease: "easeOut" as const }
+    ? { duration: 0.45, repeat: 0, ease: "easeOut" as const }
     : effectivePose === "hurt"
-    ? { duration: 0.36, ease: "easeOut" as const }
+    ? { duration: 0.38, repeat: 0, ease: "easeOut" as const }
     : effectivePose === "telegraph"
-    ? { duration: 0.42, ease: "easeInOut" as const }
-    : {
+    ? { duration: 0.42, repeat: 0, ease: "easeInOut" as const }
+    : isLoopPose
+    ? {
         duration: isLowHp ? 1.2 : 2.1,
         repeat: Infinity,
         ease: "easeInOut" as const,
-      };
+      }
+    : { duration: 0.2, repeat: 0 };
 
   return (
     <div className="relative w-36 h-44 sm:w-44 sm:h-52 flex items-end justify-center select-none pointer-events-none">
@@ -129,7 +132,9 @@ export const MonsterActor: React.FC<MonsterActorProps> = ({
         transition={
           shouldReduceMotion
             ? { duration: 0.01 }
-            : { duration: 2.1, repeat: Infinity, ease: "easeInOut" }
+            : effectivePose === "idle"
+            ? { duration: 2.1, repeat: Infinity, ease: "easeInOut" }
+            : { duration: 0.2, repeat: 0 }
         }
       />
 
@@ -165,7 +170,7 @@ export const MonsterActor: React.FC<MonsterActorProps> = ({
               ? { y: 0, rotate: 24, opacity: 1 }
               : { y: [0, -14, 0], rotate: 26, opacity: 1 }
           }
-          transition={{ duration: shouldReduceMotion ? 0.01 : 0.55, ease: "easeOut" }}
+          transition={{ duration: shouldReduceMotion ? 0.01 : 0.55, repeat: 0, ease: "easeOut" }}
         />
       )}
     </div>

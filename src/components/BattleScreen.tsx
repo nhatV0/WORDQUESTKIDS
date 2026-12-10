@@ -365,8 +365,8 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
             initTray();
             setPhase("PLAYER_INPUT");
           }
-        }, 480);
-      }, 250);
+        }, 520);
+      }, 340);
     },
     [
       usedWords,
@@ -690,7 +690,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
             <HeroKnight pose={heroPose} shieldActive={shieldActive} size="md" />
           </div>
 
-          {/* Flying Spell Projectile */}
+          {/* Flying Spell Projectile (responsive across mobile & desktop) */}
           <AnimatePresence>
             {projectile && (
               <motion.img
@@ -703,17 +703,17 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
                 alt=""
                 initial={
                   shouldReduceMotion
-                    ? { opacity: 1, x: 40 }
-                    : { x: -110, y: -20, scale: 0.65, opacity: 0.9 }
+                    ? { opacity: 1, left: "50%", scale: 1 }
+                    : { left: "18%", y: 0, scale: 0.75, opacity: 0.95 }
                 }
                 animate={
                   shouldReduceMotion
-                    ? { opacity: 1, x: 60 }
-                    : { x: 115, y: -24, scale: 1.15, opacity: 1 }
+                    ? { opacity: 1, left: "66%", scale: 1 }
+                    : { left: "76%", y: -14, scale: 1.25, opacity: 1 }
                 }
                 exit={{ opacity: 0, scale: 1.4 }}
-                transition={{ duration: shouldReduceMotion ? 0.01 : 0.24, ease: "easeIn" }}
-                className="absolute left-1/2 bottom-16 -translate-x-1/2 w-20 h-20 sm:w-24 sm:h-24 object-contain z-40 pointer-events-none"
+                transition={{ duration: shouldReduceMotion ? 0.01 : 0.33, repeat: 0, ease: "easeIn" }}
+                className="absolute bottom-16 -translate-x-1/2 w-20 h-20 sm:w-28 sm:h-28 object-contain z-40 pointer-events-none drop-shadow-[0_4px_10px_rgba(255,212,71,0.55)]"
               />
             )}
           </AnimatePresence>

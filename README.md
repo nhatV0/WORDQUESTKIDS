@@ -12,6 +12,13 @@ Trò chơi chiến đấu ghép từ tiếng Anh theo lượt dành cho học si
   - `monster/`: 5 trạng thái Slime (`slime-idle`, `slime-telegraph`, `slime-hurt`, `slime-lowhp`, `slime-crown`, `slime-shadow`) cùng `monster-mushroom.png`, `monster-bat.png`, `boss-dragon.png`.
   - `vfx/`: 6 hiệu ứng chiến đấu (`spell-topic`, `spell-bonus`, `hit-burst`, `shield-bubble`, `heart`, `star`).
 
+## Bản vá đồ họa và chiến đấu
+
+- Cập nhật 10 ảnh ghép nhân vật và 2 ảnh phép thuật đi kèm.
+- Điều chỉnh thứ tự lớp tay, thân, chân và áo choàng của hiệp sĩ.
+- Giới hạn animation lặp ở các trạng thái chờ/ăn mừng của hiệp sĩ và chờ/ít máu của quái; các trạng thái tấn công, bị thương và bị hạ chạy một lần.
+- Cho phép thuật bay theo phần trăm chiều rộng đấu trường, đồng bộ thời điểm gây sát thương với đường bay trên desktop và mobile.
+
 ## Chạy thử trên máy cá nhân (Local Dev & Preview)
 
 ```bash
