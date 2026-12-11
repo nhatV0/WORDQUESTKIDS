@@ -196,7 +196,7 @@ export const HeroKnight: React.FC<HeroKnightProps> = ({
           alt=""
           draggable={false}
           style={{ transformOrigin: "52% 10%" }}
-          className="absolute left-[12%] top-[34%] w-[58%] h-auto object-contain z-10"
+          className="absolute left-[12%] top-[32%] w-[58%] h-auto object-contain z-10"
           animate={
             shouldReduceMotion
               ? { x: 0, y: 0, rotate: 0, scale: 1, scaleX: 1, scaleY: 1 }
@@ -227,7 +227,7 @@ export const HeroKnight: React.FC<HeroKnightProps> = ({
           alt=""
           draggable={false}
           style={{ transformOrigin: "50% 95%" }}
-          className="absolute left-[28%] bottom-[3%] w-[44%] h-auto object-contain z-20"
+          className="absolute left-[27%] bottom-[1%] w-[46%] h-auto object-contain z-20"
           animate={
             shouldReduceMotion
               ? { x: 0, y: 0, rotate: 0, scale: 1, scaleY: 1, scaleX: 1 }
@@ -244,7 +244,7 @@ export const HeroKnight: React.FC<HeroKnightProps> = ({
           alt=""
           draggable={false}
           style={{ transformOrigin: "15% 68%" }}
-          className="absolute left-[51%] top-[4%] w-[42%] h-auto object-contain z-[25]"
+          className="absolute left-[51%] top-[2%] w-[42%] h-auto object-contain z-[25]"
           animate={
             shouldReduceMotion
               ? { x: 0, y: 0, rotate: 0, scale: 1, scaleX: 1, scaleY: 1 }
@@ -275,7 +275,7 @@ export const HeroKnight: React.FC<HeroKnightProps> = ({
           alt=""
           draggable={false}
           style={{ transformOrigin: "50% 90%" }}
-          className="absolute left-[31%] top-[32%] w-[37%] h-auto object-contain z-30"
+          className="absolute left-[31%] top-[30%] w-[37%] h-auto object-contain z-30"
           animate={
             shouldReduceMotion
               ? { x: 0, y: 0, rotate: 0, scale: 1, scaleX: 1, scaleY: 1 }
@@ -304,7 +304,7 @@ export const HeroKnight: React.FC<HeroKnightProps> = ({
           alt=""
           draggable={false}
           style={{ transformOrigin: "74% 16%" }}
-          className="absolute left-[16%] top-[40%] w-[29%] h-auto object-contain z-[35]"
+          className="absolute left-[16%] top-[38%] w-[29%] h-auto object-contain z-[35]"
           animate={
             shouldReduceMotion
               ? { x: 0, y: 0, rotate: 0, scale: 1, scaleX: 1, scaleY: 1 }
@@ -333,7 +333,7 @@ export const HeroKnight: React.FC<HeroKnightProps> = ({
           alt=""
           draggable={false}
           style={{ transformOrigin: "50% 60%" }}
-          className="absolute left-[32%] top-[34%] w-[34%] h-auto object-contain z-40"
+          className="absolute left-[32%] top-[32%] w-[34%] h-auto object-contain z-40"
           animate={
             shouldReduceMotion
               ? { x: 0, y: 0, rotate: 0, scale: 1, scaleX: 1, scaleY: 1 }
@@ -355,7 +355,7 @@ export const HeroKnight: React.FC<HeroKnightProps> = ({
         {/* Tier 7 (Topmost): Head & Sprite-Swap Expressions (+60ms follow-through + natural blink) */}
         <motion.div
           style={{ transformOrigin: "50% 90%" }}
-          className="absolute left-[25%] top-[3%] w-[49%] z-50"
+          className="absolute left-[26%] top-[0%] w-[47%] z-50"
           animate={
             shouldReduceMotion
               ? { x: 0, y: 0, rotate: 0, scale: 1, scaleX: 1, scaleY: 1 }

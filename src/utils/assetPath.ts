@@ -1,8 +1,10 @@
 const BASE_URL = import.meta.env.BASE_URL;
 
+const ASSET_VERSION = "2.2.3";
+
 export function assetPath(relativePath: string): string {
   const clean = relativePath.replace(/^\/+/, "");
-  return `${BASE_URL}${clean}`;
+  return `${BASE_URL}${clean}?v=${ASSET_VERSION}`;
 }
 
 export const ASSETS = {
@@ -27,7 +29,6 @@ export const ASSETS = {
     slimeTelegraph: assetPath("assets/monster/slime-telegraph.png"),
     slimeHurt: assetPath("assets/monster/slime-hurt.png"),
     slimeLowHp: assetPath("assets/monster/slime-lowhp.png"),
-    slimeCrown: assetPath("assets/monster/slime-crown.png"),
     slimeShadow: assetPath("assets/monster/slime-shadow.png"),
     mushroom: assetPath("assets/monster-mushroom.png"),
     bat: assetPath("assets/monster-bat.png"),
@@ -61,7 +62,6 @@ const PRELOAD_LIST: string[] = [
   ASSETS.monster.slimeTelegraph,
   ASSETS.monster.slimeHurt,
   ASSETS.monster.slimeLowHp,
-  ASSETS.monster.slimeCrown,
   ASSETS.monster.slimeShadow,
   ASSETS.vfx.spellTopic,
   ASSETS.vfx.spellBonus,

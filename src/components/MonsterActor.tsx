@@ -157,22 +157,6 @@ export const MonsterActor: React.FC<MonsterActorProps> = ({
         transition={bodyTransition}
       />
 
-      {/* Falling / Bouncing Crown Prop on Slime Defeat */}
-      {type === "slime" && isDefeat && (
-        <motion.img
-          src={ASSETS.monster.slimeCrown}
-          alt=""
-          draggable={false}
-          className="absolute bottom-2 right-2 w-12 h-12 sm:w-14 sm:h-14 object-contain z-20"
-          initial={shouldReduceMotion ? { opacity: 1 } : { y: -90, rotate: -20, opacity: 0 }}
-          animate={
-            shouldReduceMotion
-              ? { y: 0, rotate: 24, opacity: 1 }
-              : { y: [0, -14, 0], rotate: 26, opacity: 1 }
-          }
-          transition={{ duration: shouldReduceMotion ? 0.01 : 0.55, repeat: 0, ease: "easeOut" }}
-        />
-      )}
     </div>
   );
 };
