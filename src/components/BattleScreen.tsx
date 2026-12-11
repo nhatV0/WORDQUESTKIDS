@@ -687,7 +687,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
                 </motion.div>
               )}
             </AnimatePresence>
-            <HeroKnight pose={heroPose} shieldActive={shieldActive} size="md" />
+            <HeroKnight pose={heroPose} shieldActive={shieldActive} combo={combo} size="md" />
           </div>
 
           {/* Flying Spell Projectile (responsive across mobile & desktop) */}
@@ -703,17 +703,35 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
                 alt=""
                 initial={
                   shouldReduceMotion
-                    ? { opacity: 1, left: "50%", scale: 1 }
-                    : { left: "18%", y: 0, scale: 0.75, opacity: 0.95 }
+                    ? { opacity: 1, left: "50%", y: 0, rotate: 0, scale: 1 }
+                    : {
+                        left: "20%",
+                        y: 0,
+                        rotate: projectile.isTopic ? 0 : -22,
+                        scale: 0.75,
+                        opacity: 0.95,
+                      }
                 }
                 animate={
                   shouldReduceMotion
-                    ? { opacity: 1, left: "66%", scale: 1 }
-                    : { left: "76%", y: -14, scale: 1.25, opacity: 1 }
+                    ? { opacity: 1, left: "66%", y: 0, rotate: 0, scale: 1 }
+                    : projectile.isTopic
+                    ? { left: "76%", y: -8, rotate: 0, scale: 1.25, opacity: 1 }
+                    : {
+                        left: ["20%", "48%", "76%"],
+                        y: [0, -56, -8],
+                        rotate: [-22, 0, 18],
+                        scale: [0.75, 1.15, 1.25],
+                        opacity: 1,
+                      }
                 }
                 exit={{ opacity: 0, scale: 1.4 }}
-                transition={{ duration: shouldReduceMotion ? 0.01 : 0.33, repeat: 0, ease: "easeIn" }}
-                className="absolute bottom-16 -translate-x-1/2 w-20 h-20 sm:w-28 sm:h-28 object-contain z-40 pointer-events-none drop-shadow-[0_4px_10px_rgba(255,212,71,0.55)]"
+                transition={{
+                  duration: shouldReduceMotion ? 0.01 : projectile.isTopic ? 0.33 : 0.36,
+                  repeat: 0,
+                  ease: projectile.isTopic ? "easeIn" : "easeInOut",
+                }}
+                className="absolute bottom-24 sm:bottom-28 -translate-x-1/2 w-20 h-20 sm:w-28 sm:h-28 object-contain z-40 pointer-events-none drop-shadow-[0_4px_10px_rgba(255,212,71,0.55)]"
               />
             )}
           </AnimatePresence>

@@ -1,42 +1,56 @@
-# WordQuest Kids v2.0 — Hiệp Sĩ Gõ Chữ
+# WordQuest Kids (v2.2)
 
-Trò chơi chiến đấu ghép từ tiếng Anh theo lượt dành cho học sinh tiểu học (6–11 tuổi), hoạt động hoàn toàn offline trên trình duyệt (PWA) và triển khai miễn phí qua GitHub Pages.
+Game RPG đánh vần tiếng Anh cho học sinh tiểu học Việt Nam (6–11 tuổi), tối ưu chạy offline (PWA) trên điện thoại, máy tính bảng và máy tính.
 
-## Số liệu thực tế trong mã nguồn
-- **12 ải phiêu lưu** (`src/data/stages.ts`), gồm các ải thường và ải Trùm Boss.
-- **374 từ vựng mục tiêu tiểu học** kèm nghĩa tiếng Việt (`src/data/dictionary.ts`).
-- **62.872 từ tiếng Anh phổ thông ngoại tuyến** (`src/data/commonWords.json`) — chấp nhận mọi từ tiếng Anh hợp lệ (3–9 chữ cái), không báo sai oan từ đúng.
-- **27 file tài nguyên đồ họa (`public/assets/`, tổng 3.53 MB):**
-  - `bg/arena-meadow.jpg`: Nền đấu trường 16:9.
-  - `hero/`: Bộ Modular 2D PNG Rig 7 lớp (`shadow`, `cape`, `back-arm`, `legs`, `torso`, `front-arm-wand`, và 5 biểu cảm đầu `head-idle`, `head-focus`, `head-attack`, `head-hurt`, `head-celebrate`).
-  - `monster/`: 5 trạng thái Slime (`slime-idle`, `slime-telegraph`, `slime-hurt`, `slime-lowhp`, `slime-crown`, `slime-shadow`) cùng `monster-mushroom.png`, `monster-bat.png`, `boss-dragon.png`.
-  - `vfx/`: 6 hiệu ứng chiến đấu (`spell-topic`, `spell-bonus`, `hit-burst`, `shield-bubble`, `heart`, `star`).
+## Số liệu kiểm đếm trực tiếp từ mã nguồn (v2.2)
 
-## Chạy thử trên máy cá nhân (Local Dev & Preview)
+- **Màn chơi:** 12 ải (`src/data/stages.ts`)
+- **Từ vựng mục tiêu tiểu học:** 0 từ (`src/data/dictionary.ts`)
+- **Từ điển tiếng Anh hợp lệ offline:** 62,872 từ (`src/data/commonWords.json`)
+- **Tài nguyên đồ họa (`public/assets/`):** 28 file PNG/JPG (`3.31 MB`, khớp 100% 29/29 tham chiếu trong `src/utils/assetPath.ts`)
+
+## Điểm mới ở bản v2.2 (Rig & Aura Patch)
+
+- Khóa đúng ổ khớp vai cho tay cầm bút chì vàng (`HeroKnight.tsx`: `left-[51%] top-[4%] w-[42%]`), hết lỗi tụt tay xuống thắt lưng.
+- Bổ sung độ trễ pha tự nhiên (*follow-through*) cho áo choàng (`+120ms`) và đầu (`+60ms`), nhịp chớp mắt ngẫu nhiên (`2.5–6.0s`, có chớp đúp `15%`).
+- Tách Aura Combo (`>= 3`) và Khiên phép thành 2 lớp kẹp Trước–Sau (`fx-back` `z-[5]` dưới chân/sau lưng + `fx-front` `z-[60]` phía trước).
+- Nâng cấp quỹ đạo cầu vồng Parabolic kèm xoay tiếp tuyến cho `spell-bonus`, giữ bay thẳng Linear cho `spell-topic`.
+- Giữ nguyên cơ chế tự cập nhật PWA (`skipWaiting`, `clientsClaim`, `cleanupOutdatedCaches`), tự reload khi có bản mới và nút **Chơi lại** trên Bản đồ (`wordquest_kids_save_v2`).
+
+## Chạy thử trên máy cá nhân (Local Server)
+
+> Không mở trực tiếp file `index.html` bằng `file://` vì trình duyệt sẽ chặn ES Modules và tải ảnh.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Khi chạy thử bản build tĩnh đúng đường dẫn GitHub Pages (`/TEN-REPO/`):
+### Build & Preview mô phỏng đường dẫn GitHub Pages (`VITE_BASE_PATH`)
 
-```bash
-# Linux / macOS
-VITE_BASE_PATH=/TEN-REPO/ npm run build
-VITE_BASE_PATH=/TEN-REPO/ npm run preview
-
-# Windows PowerShell
-$env:VITE_BASE_PATH="/TEN-REPO/"; npm run build
-$env:VITE_BASE_PATH="/TEN-REPO/"; npm run preview
-
-# Windows Git Bash (thêm MSYS_NO_PATHCONV=1 để tránh chuyển thành đường dẫn ổ C:)
-MSYS_NO_PATHCONV=1 VITE_BASE_PATH=/TEN-REPO/ npm run build
-MSYS_NO_PATHCONV=1 VITE_BASE_PATH=/TEN-REPO/ npm run preview
+- **Trên PowerShell (Windows):**
+```powershell
+$env:VITE_BASE_PATH="/WORDQUESTKIDS/"
+npm run build
+npm run preview
 ```
 
-## Triển khai miễn phí lên GitHub Pages
+- **Trên Git Bash (Windows — bắt buộc thêm `MSYS_NO_PATHCONV=1`):**
+```bash
+MSYS_NO_PATHCONV=1 VITE_BASE_PATH=/WORDQUESTKIDS/ npm run build
+MSYS_NO_PATHCONV=1 VITE_BASE_PATH=/WORDQUESTKIDS/ npm run preview
+```
 
-1. Tạo repository mới trên GitHub và đẩy toàn bộ mã nguồn (bao gồm `.github/workflows/deploy.yml` và thư mục `public/assets/`) lên nhánh `main`.
-2. Vào **Settings -> Pages -> Build and deployment -> Source**, chọn **`GitHub Actions`** **TRƯỚC** khi workflow chạy (nếu workflow chạy trước khi đổi nguồn sẽ gặp lỗi `HTTP 404`; khi đó chỉ cần đổi sang `GitHub Actions` rồi vào tab **Actions** bấm **Re-run all jobs**).
-3. Workflow `.github/workflows/deploy.yml` tự động truyền `VITE_BASE_PATH=/${{ github.event.repository.name }}/`, build với Node.js 22 và xuất bản trang web.
+## Triển khai lên GitHub Pages (Thứ tự bắt buộc)
+
+1. Giải nén gói `.zip` và đẩy toàn bộ mã nguồn (kèm thư mục `public/assets/` và `.github/workflows/deploy.yml`) lên nhánh `main` của repo GitHub.
+2. Vào **Settings -> Pages -> Build and deployment -> Source**, chọn **`GitHub Actions`** **TRƯỚC** khi workflow chạy. *(Nếu đã lỡ gặp lỗi 404 do để `Deploy from a branch`, đổi sang `GitHub Actions` rồi vào tab **Actions** bấm **Re-run all jobs**.)*
+
+## Smoke Test sau khi Deploy (6 điểm)
+
+1. Mở link web thật bằng cửa sổ ẩn danh.
+2. Nếu mở trên trình duyệt từng chơi bản cũ, tải lại trang (`F5` / `Ctrl+R`) 1 lần sau khi Service Worker cập nhật xong để hiển thị bản v2.2.
+3. Kiểm tra Console có `0` lỗi đỏ.
+4. Kiểm tra tab Network toàn bộ 28 ảnh trong `public/assets/` trả về `200`.
+5. Chơi thử 1 ải đến `Combo >= 3` để kiểm tra khớp vai tay cầm bút, nhịp chớp mắt, Aura 2 lớp và đòn `spell-bonus`.
+6. Kiểm tra hiển thị trên màn hình điện thoại (`375px`) và thử nút **Chơi lại** trên Bản đồ.
