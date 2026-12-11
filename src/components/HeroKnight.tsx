@@ -53,7 +53,7 @@ export const HeroKnight: React.FC<HeroKnightProps> = ({
 
   return (
     <div className={containerClass} aria-hidden="true">
-      {/* Layer 1: Grounded oval shadow */}
+      {/* Layer 0: Grounded oval shadow */}
       <motion.img
         src={ASSETS.hero.shadow}
         alt=""
@@ -75,28 +75,28 @@ export const HeroKnight: React.FC<HeroKnightProps> = ({
         }
       />
 
-      {/* Modular Rig Root */}
+      {/* Modular Rig Root (7-Tier Front-to-Back Depth Tree, 3/4 Right-Facing) */}
       <motion.div
         className="relative w-full h-full z-10"
         animate={rootAnimate}
         transition={rootTransition}
       >
-        {/* Layer 2: Cape (behind everything, follow-through) */}
+        {/* Tier 1 (Deepest): Cape Back Drape (behind legs & torso, follow-through sway) */}
         <motion.img
-          src={ASSETS.hero.cape}
+          src={ASSETS.hero.capeBack}
           alt=""
           draggable={false}
-          style={{ transformOrigin: "55% 15%" }}
-          className="absolute left-[14%] top-[33%] w-[56%] h-auto object-contain z-10"
+          style={{ transformOrigin: "52% 10%" }}
+          className="absolute left-[12%] top-[34%] w-[58%] h-auto object-contain z-10"
           animate={
             shouldReduceMotion
               ? { x: 0, y: 0, rotate: 0, scaleX: 1, scaleY: 1 }
               : pose === "idle"
-              ? { x: 0, y: 0, rotate: [0, 2.5, 0], scaleX: 1, scaleY: 1 }
+              ? { x: 0, y: 0, rotate: [0, 3, 0], scaleX: 1, scaleY: 1 }
               : pose === "focus"
-              ? { x: 0, y: 0, rotate: 1.5, scaleX: 1, scaleY: 1 }
+              ? { x: 0, y: 0, rotate: 2, scaleX: 1, scaleY: 1 }
               : pose === "attack"
-              ? { x: -4, y: 0, rotate: [0, -14, 10, 0], scaleX: [1, 1.08, 1], scaleY: 1 }
+              ? { x: -4, y: 0, rotate: [0, -15, 10, 0], scaleX: [1, 1.08, 1], scaleY: 1 }
               : pose === "hurt"
               ? { x: -3, y: 0, rotate: 8, scaleX: 1, scaleY: 1 }
               : { x: 0, y: 0, rotate: [0, -8, 6, 0], scaleX: 1, scaleY: 1 }
@@ -110,7 +110,7 @@ export const HeroKnight: React.FC<HeroKnightProps> = ({
           }
         />
 
-        {/* Layer 3: Legs & Boots (grounded) */}
+        {/* Tier 2: Legs & Boots (under tunic hem) */}
         <motion.img
           src={ASSETS.hero.legs}
           alt=""
@@ -127,13 +127,13 @@ export const HeroKnight: React.FC<HeroKnightProps> = ({
           transition={{ duration: shouldReduceMotion ? 0.01 : 0.38, repeat: 0 }}
         />
 
-        {/* Layer 4: Front Arm + Golden Pencil Wand (tucked behind torso edge at shoulder pivot) */}
+        {/* Tier 3: Far-Camera Arm + Golden Pencil Wand (BEHIND torso) */}
         <motion.img
           src={ASSETS.hero.frontArmWand}
           alt=""
           draggable={false}
-          style={{ transformOrigin: "18% 72%" }}
-          className="absolute left-[47%] top-[21%] w-[46%] h-auto object-contain z-25"
+          style={{ transformOrigin: "15% 68%" }}
+          className="absolute left-[48%] top-[17%] w-[44%] h-auto object-contain z-25"
           animate={
             shouldReduceMotion
               ? { x: 0, y: 0, rotate: 0, scale: 1 }
@@ -156,18 +156,18 @@ export const HeroKnight: React.FC<HeroKnightProps> = ({
           }
         />
 
-        {/* Layer 5: Torso */}
+        {/* Tier 4: Torso + Static Neck */}
         <motion.img
           src={ASSETS.hero.torso}
           alt=""
           draggable={false}
           style={{ transformOrigin: "50% 90%" }}
-          className="absolute left-[31%] top-[34%] w-[36%] h-auto object-contain z-30"
+          className="absolute left-[31%] top-[32%] w-[37%] h-auto object-contain z-30"
           animate={
             shouldReduceMotion
               ? { x: 0, y: 0, rotate: 0, scaleY: 1 }
               : pose === "idle"
-              ? { x: 0, y: 0, rotate: 0, scaleY: [1, 1.025, 1] }
+              ? { x: 0, y: 0, rotate: 0, scaleY: [1, 1.022, 1] }
               : pose === "focus"
               ? { x: 0, y: 0, rotate: 2, scaleY: 1 }
               : pose === "attack"
@@ -185,13 +185,13 @@ export const HeroKnight: React.FC<HeroKnightProps> = ({
           }
         />
 
-        {/* Layer 6: Back Arm (right arm, rounded sleeve cap overlaps shoulder socket cleanly) */}
+        {/* Tier 5: Near-Camera Arm (IN FRONT of torso shoulder) */}
         <motion.img
           src={ASSETS.hero.backArm}
           alt=""
           draggable={false}
-          style={{ transformOrigin: "68% 16%" }}
-          className="absolute left-[21%] top-[39%] w-[22%] h-auto object-contain z-35"
+          style={{ transformOrigin: "74% 16%" }}
+          className="absolute left-[16%] top-[40%] w-[29%] h-auto object-contain z-35"
           animate={
             shouldReduceMotion
               ? { x: 0, y: 0, rotate: 0, scale: 1 }
@@ -214,18 +214,43 @@ export const HeroKnight: React.FC<HeroKnightProps> = ({
           }
         />
 
-        {/* Layer 7: Head with expression swapping */}
+        {/* Tier 6: Cape Front Collar + Golden Clasp (IN FRONT of shoulders & torso) */}
         <motion.img
-          src={HEAD_BY_POSE[pose]}
+          src={ASSETS.hero.capeCollar}
           alt=""
           draggable={false}
-          style={{ transformOrigin: "50% 88%" }}
-          className="absolute left-[26%] top-[3%] w-[48%] h-auto object-contain z-40"
+          style={{ transformOrigin: "50% 60%" }}
+          className="absolute left-[32%] top-[34%] w-[34%] h-auto object-contain z-40"
           animate={
             shouldReduceMotion
               ? { x: 0, y: 0, rotate: 0, scale: 1 }
               : pose === "idle"
-              ? { x: 0, y: [0, -2, 0], rotate: [0, 1.2, 0], scale: 1 }
+              ? { x: 0, y: [0, -1, 0], rotate: 0, scale: 1 }
+              : pose === "attack"
+              ? { x: 0, y: 0, rotate: [0, -4, 5, 0], scale: 1 }
+              : { x: 0, y: 0, rotate: 0, scale: 1 }
+          }
+          transition={
+            shouldReduceMotion
+              ? { duration: 0.01 }
+              : pose === "idle"
+              ? { duration: 2.2, repeat: Infinity, ease: "easeInOut" }
+              : { duration: 0.4, repeat: 0, ease: "easeOut" }
+          }
+        />
+
+        {/* Tier 7 (Topmost): Head & Sprite-Swap Expressions (over static neck) */}
+        <motion.img
+          src={HEAD_BY_POSE[pose]}
+          alt=""
+          draggable={false}
+          style={{ transformOrigin: "50% 90%" }}
+          className="absolute left-[25%] top-[3%] w-[49%] h-auto object-contain z-50"
+          animate={
+            shouldReduceMotion
+              ? { x: 0, y: 0, rotate: 0, scale: 1 }
+              : pose === "idle"
+              ? { x: 0, y: [0, -2, 0], rotate: [0, 1.5, 0], scale: 1 }
               : pose === "focus"
               ? { x: 2, y: 1, rotate: 3, scale: 1 }
               : pose === "attack"
@@ -250,7 +275,7 @@ export const HeroKnight: React.FC<HeroKnightProps> = ({
           src={ASSETS.vfx.shieldBubble}
           alt=""
           draggable={false}
-          className="absolute inset-0 w-full h-full object-contain z-50 opacity-75"
+          className="absolute inset-0 w-full h-full object-contain z-60 opacity-75"
           animate={
             shouldReduceMotion
               ? { scale: 1, opacity: 0.72 }

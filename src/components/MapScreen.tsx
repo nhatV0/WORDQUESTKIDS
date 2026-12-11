@@ -1,10 +1,11 @@
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "motion/react";
 import {
   BookOpen,
   Crown,
   Lock,
   Play,
+  RotateCcw,
   Star,
   Volume2,
   VolumeX,
@@ -21,6 +22,7 @@ interface MapScreenProps {
   onPlayStage: (stage: StageConfig) => void;
   onOpenGlossary: () => void;
   onToggleSound: () => void;
+  onResetProgress: () => void;
 }
 
 export const MapScreen: React.FC<MapScreenProps> = ({
@@ -30,7 +32,10 @@ export const MapScreen: React.FC<MapScreenProps> = ({
   onPlayStage,
   onOpenGlossary,
   onToggleSound,
+  onResetProgress,
 }) => {
+  const [confirmResetOpen, setConfirmResetOpen] = useState(false);
+
   const totalStars = Object.values(saveData.completedStages).reduce(
     (sum, item) => sum + item.stars,
     0
@@ -63,21 +68,34 @@ export const MapScreen: React.FC<MapScreenProps> = ({
           BẢN ĐỒ PHIÊU LƯU
         </h1>
 
-        <button
-          type="button"
-          onClick={onToggleSound}
-          aria-label={saveData.soundEnabled ? "Tắt âm thanh" : "Bật âm thanh"}
-          className="min-h-[52px] min-w-[52px] rounded-2xl bg-[var(--surface-cream)] border-3 border-[var(--ink-brown)] flex items-center justify-center shadow-[0_4px_0_var(--ink-brown)] hover:bg-[#FFF3D1] focus-visible:outline-4 focus-visible:outline-[#4A3525] active:translate-y-0.5 cursor-pointer"
-        >
-          {saveData.soundEnabled ? (
-            <Volume2 className="w-6 h-6" strokeWidth={2.5} />
-          ) : (
-            <VolumeX
-              className="w-6 h-6 text-[var(--ink-muted)]"
-              strokeWidth={2.5}
-            />
-          )}
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setConfirmResetOpen(true)}
+            aria-label="Chơi lại từ đầu"
+            title="Chơi lại từ đầu"
+            className="min-h-[52px] min-w-[52px] px-3 rounded-2xl bg-[var(--surface-cream)] border-3 border-[var(--ink-brown)] font-display font-bold text-sm flex items-center justify-center gap-1.5 shadow-[0_4px_0_var(--ink-brown)] hover:bg-[#FFF3D1] focus-visible:outline-4 focus-visible:outline-[#4A3525] active:translate-y-0.5 cursor-pointer"
+          >
+            <RotateCcw className="w-5 h-5" strokeWidth={2.5} />
+            <span className="hidden sm:inline">Chơi lại</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onToggleSound}
+            aria-label={saveData.soundEnabled ? "Tắt âm thanh" : "Bật âm thanh"}
+            className="min-h-[52px] min-w-[52px] rounded-2xl bg-[var(--surface-cream)] border-3 border-[var(--ink-brown)] flex items-center justify-center shadow-[0_4px_0_var(--ink-brown)] hover:bg-[#FFF3D1] focus-visible:outline-4 focus-visible:outline-[#4A3525] active:translate-y-0.5 cursor-pointer"
+          >
+            {saveData.soundEnabled ? (
+              <Volume2 className="w-6 h-6" strokeWidth={2.5} />
+            ) : (
+              <VolumeX
+                className="w-6 h-6 text-[var(--ink-muted)]"
+                strokeWidth={2.5}
+              />
+            )}
+          </button>
+        </div>
       </header>
 
       <main className="relative z-10 max-w-5xl w-full mx-auto my-5 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] gap-5 items-center">
@@ -199,6 +217,46 @@ export const MapScreen: React.FC<MapScreenProps> = ({
           <Play className="w-6 h-6 fill-white" strokeWidth={2.5} />
         </button>
       </footer>
+
+      {confirmResetOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="reset-dialog-title"
+          className="fixed inset-0 z-50 bg-[#4A3525]/60 backdrop-blur-xs flex items-center justify-center p-4"
+        >
+          <div className="max-w-md w-full bg-[var(--surface-cream)] border-4 border-[var(--ink-brown)] rounded-3xl p-5 shadow-[0_8px_0_var(--surface-wood-dark)] text-center">
+            <h2
+              id="reset-dialog-title"
+              className="font-display font-bold text-2xl text-[var(--ink-brown)]"
+            >
+              Chơi lại từ đầu?
+            </h2>
+            <p className="mt-2 text-sm sm:text-base font-bold text-[var(--ink-muted)]">
+              Toàn bộ số sao, các ải đã mở khóa và sổ tay từ vựng trên máy này sẽ được đặt về Ải 1.
+            </p>
+            <div className="mt-5 grid grid-cols-2 gap-3">
+              <button
+                type="button"
+                onClick={() => setConfirmResetOpen(false)}
+                className="min-h-[52px] rounded-2xl bg-[var(--surface-tile)] text-[var(--ink-brown)] border-3 border-[var(--ink-brown)] font-display font-bold text-base shadow-[0_4px_0_var(--border-gold-shadow)] active:translate-y-0.5 cursor-pointer"
+              >
+                Hủy
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setConfirmResetOpen(false);
+                  onResetProgress();
+                }}
+                className="min-h-[52px] rounded-2xl bg-[var(--btn-attack)] text-white border-3 border-[var(--ink-brown)] font-display font-bold text-base shadow-[0_4px_0_var(--btn-attack-shadow)] active:translate-y-0.5 cursor-pointer"
+              >
+                Xóa & Chơi lại
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

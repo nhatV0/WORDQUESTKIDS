@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { MotionConfig } from "motion/react";
 import { SaveData, StageConfig, UsedWordRecord } from "./types/game";
 import { STAGES } from "./data/stages";
-import { loadSaveData, persistSaveData } from "./engine/storage";
+import { loadSaveData, persistSaveData, resetSaveData } from "./engine/storage";
 import { soundFX } from "./engine/sound";
 import { preloadGameAssets } from "./utils/assetPath";
 import { MapScreen } from "./components/MapScreen";
@@ -40,6 +40,26 @@ export function App() {
     preloadGameAssets();
   }, []);
 
+  // Automatically reload once when a newly deployed GitHub Pages Service Worker takes control
+  useEffect(() => {
+    if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) {
+      return;
+    }
+    let refreshing = false;
+    const onControllerChange = () => {
+      if (refreshing) return;
+      refreshing = true;
+      window.location.reload();
+    };
+    navigator.serviceWorker.addEventListener("controllerchange", onControllerChange);
+    return () => {
+      navigator.serviceWorker.removeEventListener(
+        "controllerchange",
+        onControllerChange
+      );
+    };
+  }, []);
+
   useEffect(() => {
     soundFX.enabled = saveData.soundEnabled;
     persistSaveData(saveData);
@@ -47,6 +67,16 @@ export function App() {
 
   const handleToggleSound = useCallback(() => {
     setSaveData((prev) => ({ ...prev, soundEnabled: !prev.soundEnabled }));
+  }, []);
+
+  const handleResetProgress = useCallback(() => {
+    const fresh = resetSaveData();
+    setSaveData(fresh);
+    setSelectedStageId(1);
+    setActiveStage(STAGES[0]);
+    setVictoryResult(null);
+    setDefeatResult(null);
+    setScreen("MAP");
   }, []);
 
   const handlePlayStage = useCallback((stage: StageConfig) => {
@@ -139,6 +169,7 @@ export function App() {
           onPlayStage={handlePlayStage}
           onOpenGlossary={() => setGlossaryOpen(true)}
           onToggleSound={handleToggleSound}
+          onResetProgress={handleResetProgress}
         />
       ) : (
         <BattleScreen

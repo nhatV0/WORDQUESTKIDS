@@ -10,7 +10,8 @@ export const ASSETS = {
   forestBg: assetPath("assets/bg/arena-meadow.jpg"),
   hero: {
     shadow: assetPath("assets/hero/shadow.png"),
-    cape: assetPath("assets/hero/cape.png"),
+    capeBack: assetPath("assets/hero/cape-back.png"),
+    capeCollar: assetPath("assets/hero/cape-collar.png"),
     backArm: assetPath("assets/hero/back-arm.png"),
     legs: assetPath("assets/hero/legs.png"),
     torso: assetPath("assets/hero/torso.png"),
@@ -45,7 +46,8 @@ export const ASSETS = {
 const PRELOAD_LIST: string[] = [
   ASSETS.arenaMeadow,
   ASSETS.hero.shadow,
-  ASSETS.hero.cape,
+  ASSETS.hero.capeBack,
+  ASSETS.hero.capeCollar,
   ASSETS.hero.backArm,
   ASSETS.hero.legs,
   ASSETS.hero.torso,

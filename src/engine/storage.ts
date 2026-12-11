@@ -1,6 +1,7 @@
 import { SaveData } from "../types/game";
 
-const STORAGE_KEY = "wordquest_kids_save_v1";
+const LEGACY_STORAGE_KEY = "wordquest_kids_save_v1";
+const STORAGE_KEY = "wordquest_kids_save_v2";
 
 export const DEFAULT_SAVE_DATA: SaveData = {
   unlockedStage: 1,
@@ -38,6 +39,8 @@ function sanitizeCompletedStages(
 export function loadSaveData(): SaveData {
   if (typeof window === "undefined") return DEFAULT_SAVE_DATA;
   try {
+    // Clean legacy v1 save key so fresh v2 deployment doesn't carry stale v1 state
+    window.localStorage.removeItem(LEGACY_STORAGE_KEY);
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_SAVE_DATA;
     const parsed = JSON.parse(raw) as Partial<SaveData>;
@@ -67,4 +70,16 @@ export function persistSaveData(data: SaveData): void {
   } catch {
     // Bỏ qua an toàn khi trình duyệt chặn localStorage
   }
+}
+
+export function resetSaveData(): SaveData {
+  if (typeof window !== "undefined") {
+    try {
+      window.localStorage.removeItem(LEGACY_STORAGE_KEY);
+      window.localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Bỏ qua an toàn khi trình duyệt chặn localStorage
+    }
+  }
+  return { ...DEFAULT_SAVE_DATA, completedStages: {}, learnedWords: [] };
 }
